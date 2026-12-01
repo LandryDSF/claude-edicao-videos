@@ -95,6 +95,7 @@ O lima nunca é usado com o azul do **Chamada Azul** no mesmo vídeo.
 - A câmera cheia é uma janela do master centrada no rosto.
 - Chips na faixa de cima; checklist à esquerda do rosto, se couber, ou embaixo; legenda embaixo.
 - Telas pretas e tela de data com o texto reduzido a ~80%.
+- Selos (MCT, DP-300, DP-800) grandes **nas laterais do rosto**, sobre a parede, e não na faixa de baixo, onde ficam pequenos e encostam na legenda (aprovado no 007.ENv021, 2026-12-01).
 - A seta do CTA aponta para baixo à direita.
 
 ## Dicas de gravação (para o estilo render bem)
