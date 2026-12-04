@@ -83,7 +83,7 @@ Você tem dois estilos próprios, criados e aprovados aqui. Basta citar o nome n
 Copie, troque o que está entre `< >` e apague as linhas que não se aplicam:
 
 ```text
-Nova edição, Nível 1 (Remotion).
+Nova edição, Nível 1 (Remotion), ativar acesso remoto.
 
 Projeto: projetos/<008.ENv032>/
 - Vídeo: video/<nome do arquivo>.mp4
