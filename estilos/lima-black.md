@@ -78,6 +78,12 @@ O lima nunca é usado com o azul do **Chamada Azul** no mesmo vídeo.
 - Antes do CTA final, pode aparecer a **pílula verde** (`PilulaAlerta`) com a chamada falada ("RESPONDE NOS COMENTÁRIOS") sobre a câmera por 1–2 s.
 - A palavra-código é sua (ex.: "SQL", "DP300"); nunca a do anúncio de referência.
 
+### Cards de curso (órbita e leque)
+Criados no 008.ADvVenda001 para mostrar os cursos de cada formação em ordem (`prints/DP-300 - 01 ...`, `DP-800 - 01 ...`), em tela preta com brilho lima. É uma exceção pedida ao limite de 2 s das telas pretas: dura 5–8 s porque é o pico do vídeo. Código: `Orbita` e `Leque` em [src/videos/advvenda001/ADvVenda001.tsx](../src/videos/advvenda001/ADvVenda001.tsx).
+- **Órbita (DP-300):** selo no centro; cada card chega voando em curva de fora da tela e pousa na frente de um anel 3D que gira um lugar por chegada (~0,8 s por card). No fim, o anel acelera e se abre. Rótulo "FORMAÇÃO COMUNIDADE" + chip com o nome no topo, chips de apoio embaixo.
+- **Redemoinho → leque (DP-800):** os cards nascem pequenos num vórtice lima e saem em espiral (~0,45 s entre eles) até um leque aberto (11° entre cards, pivô abaixo da tela); o selo pousa acima do leque quando o nome da prova é dito.
+- O contêiner dos cards precisa de `isolation: 'isolate'`, senão os cards em voo passam por cima dos chips.
+
 ## Legenda
 
 - Poppins 600, **minúscula**, branca, 44–52 px (vertical), a **~64% da altura** (sobre o peito).
