@@ -16,6 +16,7 @@ Para criar um novo a partir de um vídeo de que você gostou (um anúncio, um Re
 |---|---|---|
 | **Chamada Azul** | Chamada/anúncio curto: fundo escuro, azul de destaque, CTA amarelo, vertical + quadrado | [chamada-azul.md](chamada-azul.md) |
 | **Lima Black** | Lançamento/oferta com data: câmera cheia, telas pretas de tipografia gigante, verde-lima, checklist, CTA por comentário | [lima-black.md](lima-black.md) |
+| **Claude V01** | Venda de ingressos de workshop: estrutura do Lima Black com grafite, creme e coral do Claude; efeitos bem baixos; final padrão do Método W | [claude-v01.md](claude-v01.md) |
 
 ---
 
