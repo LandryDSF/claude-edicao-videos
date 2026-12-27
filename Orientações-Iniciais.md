@@ -32,17 +32,18 @@ O vídeo pronto sai em **`edicoes/<mesmo nome da pasta>/`**, por exemplo `edicoe
 
 | O quê | Onde |
 |---|---|
-| Selos DP-300, DP-800 e MCT | Já estão em `projetos/007.ENv031/prints/` (`DP-800.png`, `Dp-300.png`, `MCT.png`). Copie para o `prints/` do vídeo novo |
-| Vídeos de apoio (SSMS IA, Programando, Volume de Dados, Certificações) | Ficavam em `projetos/001.ADv00X/telas/`, que foram apagadas. Guarde os originais num lugar fixo seu e copie para o `telas/` do vídeo novo |
+| Selos, telas do SSMS, cenas de apoio, prints do Claude, imagens geradas e o final padrão | **Biblioteca:** `projetos/_biblioteca/`. Não copie para o projeto: cite o nome no prompt. Lista em [projetos/_biblioteca/LEIA-ME.md](projetos/_biblioteca/LEIA-ME.md) |
 | Efeitos sonoros (whoosh, pop, impacto, check, riser, swish) | `projetos/_audio/efeitos/`. O Claude usa sozinho; basta pedir "com efeitos sonoros" |
 
+> Pode apagar a pasta de um vídeo antigo sem perder os elementos comuns, mas **não apague `projetos/_biblioteca/` nem `projetos/_audio/`**.
+>
 > As pastas `projetos/` e `edicoes/` ficam fora do Git. Se você apagar um projeto, o código da edição continua em `src/videos/` e o plano some junto com a pasta.
 
 ---
 
 ## 2. Os seus estilos de edição
 
-Você tem dois estilos próprios, criados e aprovados aqui. Basta citar o nome no prompt.
+Você tem quatro estilos próprios, criados e aprovados aqui. Basta citar o nome no prompt.
 
 ### Chamada Azul (o "azul")
 
@@ -61,6 +62,22 @@ Você tem dois estilos próprios, criados e aprovados aqui. Basta citar o nome n
 - **Regras suas:** nada de vermelho; a pílula de chamada é verde com letra branca.
 - **Vídeos feitos nele:** 003.ENv005, 004.ENv006, 005.ENv001 a 005.ENv003, 006.ENv007 e 007.ENv021 a 007.ENv024 (a maioria com efeitos sonoros).
 - **Ficha completa:** [estilos/lima-black.md](estilos/lima-black.md)
+
+### Claude V01 (o "coral")
+
+- **Para quê:** venda de ingressos do workshop, várias versões do mesmo anúncio.
+- **Visual:** estrutura do Lima Black com grafite, creme e o **coral do Claude** `#D97757`; fontes Inter e JetBrains Mono; efeitos sonoros bem baixos.
+- **Fecho:** final padrão do lançamento, inteiro e sem edição.
+- **Vídeos feitos nele:** 009.ADv004aEd07, 009.ADv004bEd07 e 009.ADv004cEd07.
+- **Ficha completa:** [estilos/claude-v01.md](estilos/claude-v01.md)
+
+### Claude Motion V1
+
+- **Para quê:** o vídeo principal da campanha, ou um teste contra a versão simples.
+- **Visual:** o Claude V01 com uma animação em cada ponto-chave: dias riscados, linha do tempo, barra, calendário, curva, escudo, print do Claude com marca-texto e imagens geradas.
+- **Pede:** roteiro em tabela para aprovar, um print real do Claude com letra grande e 2 a 3 imagens (o Claude gera no seu Canva).
+- **Vídeo feito nele:** 009.ADv004cEd07 motion.
+- **Ficha completa:** [estilos/claude-motion-v1.md](estilos/claude-motion-v1.md)
 
 ### Outras opções
 
@@ -85,26 +102,28 @@ Copie, troque o que está entre `< >` e apague as linhas que não se aplicam:
 ```text
 Nova edição, Nível 1 (Remotion), ativar acesso remoto.
 
-Projeto: projetos/<008.ENv032>/
-- Vídeo: video/<nome do arquivo>.mp4
-- Vídeos adicionais em telas/: <SSMS IA.mp4 → quando eu falar de IA no SQL Server;
-  Programando.mp4 → quando eu falar de desenvolvimento>
-- Imagens em prints/: <DP-800.png, Dp-300.png, MCT.png, print-do-site.png>
+Vídeo para venda de ingressos de um lançamento pago método W, este método indica ter uma parte final padrão em todos os vídeos de venda, dando um tempinho para decisão de clicar no link, antes de encerrar o vídeo.
 
-Estilo: <Lima Black | Chamada Azul>, com efeitos sonoros.
+Projeto: projetos/009.ADv004cEd07/
+- Vídeo: video/ADv 004c Profissão de DBA vai acabar Ed07.mp4
+- Material adicional em projetos/_biblioteca/:
+  - Acrescentar no final este vídeo integralmente, sem edição: /finais/ADv Final Ed7 09-16.mp4
+  - Em /imagens você pode gerar novas se precisar usando o meu Canva, salvando nesta pasta, já existem imagens lá, pode usar se precisar.
+  - Acrescentei outros vídeo em /telas para vc avaliar o uso ou não na edição: 
+    - SSMS Servidor.mp4
+    - SSMS IA.mp4
+    - notebook-maos.mp4
+    - notebook-codigo.mp4
+    - volume-de-dados.mp4
+- Imagens em /prints: 
+    - Logo Microsoft Certified Trainer: MCT.png
+    - Tela do Claude claude-backup-erro-112.png, se precisar de mais telas do Claude é só orientar e pedir print.
+
+Estilo: "Claude Motion V1"
+
 Entregas: vertical 9:16 e quadrado 1:1.
-Objetivo do vídeo: <ex.: chamada para a turma DP-800 que começa dia 10/12>.
-Público: <ex.: DBAs e devs que querem a certificação>.
-
-Destaques que quero na tela:
-- <ex.: "SQL Server 2025" quando eu falar da versão>
-- <ex.: data e horário da live em tela cheia>
-- <ex.: checklist com os 3 benefícios que cito>
-
-CTA final: <ex.: "COMENTE DP-800" | "LINK NA BIO">.
-
-Siga o vídeo anterior <007.ENv024> como referência de ritmo.
-Assista o vídeo, me mostre o plano para aprovar e depois os stills antes do render.
+Objetivo do vídeo: venda de ingressos para um lançamento pago método W
+Público: DBAs, devs e leads buscando transição de carreira
 ```
 
 ### Versão curta (quando tiver pressa)
@@ -112,7 +131,7 @@ Assista o vídeo, me mostre o plano para aprovar e depois os stills antes do ren
 ```text
 Edita o vídeo novo em projetos/<008.ENv032>/ no estilo Lima Black,
 com efeitos sonoros, vertical + quadrado, igual ao 007.ENv024.
-Os selos estão em prints/. Me mostra o plano antes.
+Da biblioteca: <selo MCT, SSMS IA, final Ed7>. Me mostra o plano antes.
 ```
 
 ### Por que esse prompt funciona

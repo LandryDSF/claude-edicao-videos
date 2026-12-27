@@ -8,6 +8,9 @@ edicoes/*
 projetos/*
 !projetos/LEIA-ME.md
 !projetos/000. exemplo/
+!projetos/_biblioteca/
+projetos/_biblioteca/*
+!projetos/_biblioteca/LEIA-ME.md
 projetos/000. exemplo/**/*.mp4
 projetos/000. exemplo/**/*.mov
 .claude/skills/

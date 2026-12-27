@@ -60,6 +60,7 @@ import {ADv004bEd07, ADv004bEd07Quadrado} from './videos/adv004b/ADv004b';
 import * as ADV004B from './videos/adv004b/ADv004b';
 import {ADv004cEd07, ADv004cEd07Quadrado} from './videos/adv004c/ADv004c';
 import * as ADV004C from './videos/adv004c/ADv004c';
+import {ADv004cEd07Motion, ADv004cEd07MotionQuadrado} from './videos/adv004cmotion/ADv004cMotion';
 import * as ENV005 from './videos/env005/ENv005';
 import {ENv006, ENv006Quadrado} from './videos/env006/ENv006';
 import * as ENV006 from './videos/env006/ENv006';
@@ -175,6 +176,8 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="009-ADv004cEd07">
       <Composition id="ADv004cEd07" component={ADv004cEd07} width={1080} height={1920} fps={ADV004C.FPS} durationInFrames={ADV004C.DURACAO} />
       <Composition id="ADv004cEd07Quadrado" component={ADv004cEd07Quadrado} width={1080} height={1080} fps={ADV004C.FPS} durationInFrames={ADV004C.DURACAO} />
+      <Composition id="ADv004cEd07Motion" component={ADv004cEd07Motion} width={1080} height={1920} fps={ADV004C.FPS} durationInFrames={ADV004C.DURACAO} />
+      <Composition id="ADv004cEd07MotionQuadrado" component={ADv004cEd07MotionQuadrado} width={1080} height={1080} fps={ADV004C.FPS} durationInFrames={ADV004C.DURACAO} />
     </Folder>
   </>
 );

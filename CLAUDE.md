@@ -70,6 +70,7 @@ CLAUDE.md                 este arquivo
 guias/                    1 primeiros passos · 2 nível 1 · 3 manual do Remotion · 4 nível 2 · 5 direção editorial · 6 modelo por referência
 estilos/                  galeria de estilos (README.md + imagens/) e fichas dos modelos (<nome>.md)
 referencias/<slug>/       vídeos de referência (fora do Git) · frames/ · analise.md
+projetos/_biblioteca/     elementos comuns a todos os vídeos (selos, telas, prints, imagens, finais); nomes e uso no LEIA-ME.md dela. Usar direto daqui, sem copiar para o projeto
 projetos/<NNN. slug>/     video/ · prints/ · frames/ · transcricao/ · hf/ · plano.md · edit.jsx
 edicoes/<NNN. slug>/      somente entregáveis finais
 src/Root.tsx              registro das composições do Remotion

@@ -6,6 +6,7 @@ Criativo de **venda de ingressos** (workshop / lançamento pago) para Reels, Sto
 - **Status:** ficha criada em 2026-12-26; cenas do primeiro vídeo, **009.ADv004bEd07**, aprovadas no mesmo dia.
 - **Código-modelo:** peças em [src/estilos/claude-v01.tsx](../src/estilos/claude-v01.tsx); uso completo, vertical e quadrado, em [src/videos/adv004b/ADv004b.tsx](../src/videos/adv004b/ADv004b.tsx). Variações com outra abertura: [src/videos/adv004a/ADv004a.tsx](../src/videos/adv004a/ADv004a.tsx) (009.ADv004aEd07) e [src/videos/adv004c/ADv004c.tsx](../src/videos/adv004c/ADv004c.tsx) (009.ADv004cEd07).
 - **Entregas:** vertical 9:16 e quadrado 1:1.
+- **Versão com mais animação:** [Claude Motion V1](claude-motion-v1.md).
 
 ## Identidade visual
 
