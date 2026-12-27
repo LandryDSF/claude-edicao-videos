@@ -74,7 +74,7 @@ import * as ADV001CED07 from './videos/adv001ced07/ADv001cEd07';
 
 const FPS = 30;
 const SEIS_SEGUNDOS = 6 * FPS;
-import {ADv002Ed07, ADv002Ed07Quadrado, Destaque, DURACAO as DURACAO_ADV002ED07, duracaoDestaque} from './videos/adv002ed07/ADv002Ed07';
+import {ADv002Ed07, ADv002Ed07Curto, ADv002Ed07CurtoQuadrado, ADv002Ed07Quadrado, Destaque, DURACAO as DURACAO_ADV002ED07, DURACAO_CURTO, duracaoDestaque} from './videos/adv002ed07/ADv002Ed07';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -204,6 +204,8 @@ export const RemotionRoot: React.FC = () => (
       ))}
       <Composition id="ADv002Ed07" component={ADv002Ed07} width={1080} height={1920} fps={60} durationInFrames={DURACAO_ADV002ED07} />
       <Composition id="ADv002Ed07Quadrado" component={ADv002Ed07Quadrado} width={1080} height={1080} fps={60} durationInFrames={DURACAO_ADV002ED07} />
+      <Composition id="ADv002Ed07Curto" component={ADv002Ed07Curto} width={1080} height={1920} fps={60} durationInFrames={DURACAO_CURTO} />
+      <Composition id="ADv002Ed07CurtoQuadrado" component={ADv002Ed07CurtoQuadrado} width={1080} height={1080} fps={60} durationInFrames={DURACAO_CURTO} />
     </Folder>
   </>
 );

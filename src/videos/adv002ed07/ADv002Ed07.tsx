@@ -410,8 +410,8 @@ const P4: Cena = {
       <Chip g={g} de={7.58} ate={8.82} tamanho={120}>Pode ser</Chip>
       <Chip g={g} de={9.42} ate={11.52}>Se não souber como</Chip>
       <Chip g={g} de={11.52} ate={12.6} tamanho={96}>Maneira correta</Chip>
-      <Chip g={g} de={13.3} ate={17.9}>Antes de conectar</Chip>
-      <Trecho de={14.08} ate={17.9}><ConexaoTravada f={g.faixa(4)} t0={14.08} t1={17.83} tA={15.0} tB={16.24} a="Claude Code" b="SQL Server" /></Trecho>
+      <Chip g={g} de={13.3} ate={17.85}>Antes de conectar</Chip>
+      <Trecho de={14.08} ate={17.85}><ConexaoTravada f={g.faixa(4)} t0={14.08} t1={17.78} tA={15.0} tB={16.24} a="Claude Code" b="SQL Server" /></Trecho>
       <Chip g={g} de={19.24} ate={19.84} tamanho={130}>Cinco</Chip>
       <Trecho de={19.84} ate={22.02}>
         <TelaImagem src={bib('imagens/camadas-seguranca.png')} de={19.84} ate={22.02} veu={0.5} escala={g.tipo.escala} {...g.img} sobre={<CincoArcos tempos={[19.95, 20.25, 20.55, 20.85, 21.15]} />} linhas={[
@@ -507,6 +507,13 @@ const Parte: React.FC<{g: Geo; n: N}> = ({g, n}) => {
   );
 };
 
+// final padrão: clipe inteiro, sem edição, com o áudio dele
+const Final: React.FC<{g: Geo; q: number}> = ({g, q}) => (
+  <Sequence from={q} durationInFrames={FINAL_Q} premountFor={FPS}>
+    <OffthreadVideo src={bib('finais/final-ed7-vertical.mp4')} style={{position: 'absolute', left: 0, top: g.finalY, width: 1080, height: 1920, maxWidth: 'none'}} />
+  </Sequence>
+);
+
 const Video: React.FC<{g: Geo; partes: N[]; final: boolean}> = ({g, partes, final}) => {
   const {fps} = useVideoConfig();
   let q = 0;
@@ -518,12 +525,7 @@ const Video: React.FC<{g: Geo; partes: N[]; final: boolean}> = ({g, partes, fina
   return (
     <AbsoluteFill style={{background: CLAUDE.tinta}}>
       {seq}
-      {/* final padrão: clipe inteiro, sem edição, com o áudio dele */}
-      {final && (
-        <Sequence from={q} durationInFrames={FINAL_Q} premountFor={fps}>
-          <OffthreadVideo src={bib('finais/final-ed7-vertical.mp4')} style={{position: 'absolute', left: 0, top: g.finalY, width: 1080, height: 1920, maxWidth: 'none'}} />
-        </Sequence>
-      )}
+      {final && <Final g={g} q={q} />}
     </AbsoluteFill>
   );
 };
@@ -532,3 +534,29 @@ export const Destaque: React.FC<{n: N}> = ({n}) => <Video g={VERTICAL} partes={[
 export const duracaoDestaque = (n: N) => QUADROS[n] + (n === 5 ? FINAL_Q : 0);
 export const ADv002Ed07: React.FC = () => <Video g={VERTICAL} partes={ORDEM} final />;
 export const ADv002Ed07Quadrado: React.FC = () => <Video g={QUADRADO} partes={ORDEM} final />;
+
+// ---------- Versão curta ----------
+// Trechos inteiros das partes, em quadros [parte, início, fim); os cortes caem em pausas da fala.
+const CORTES: [n: N, de: number, ate: number][] = [[1, 0, 1344], [3, 0, 756], [4, 1071, 1284], [5, 2139, 2512]];
+export const DURACAO_CURTO = CORTES.reduce((s, [, de, ate]) => s + ate - de, 0) + FINAL_Q;
+const Curto: React.FC<{g: Geo}> = ({g}) => {
+  const {fps} = useVideoConfig();
+  let q = 0;
+  const seq = CORTES.map(([n, de, ate]) => {
+    const from = q;
+    q += ate - de;
+    return (
+      <Sequence key={n} from={from} durationInFrames={ate - de} premountFor={fps}>
+        <Sequence from={-de}><Parte g={g} n={n} /></Sequence>
+      </Sequence>
+    );
+  });
+  return (
+    <AbsoluteFill style={{background: CLAUDE.tinta}}>
+      {seq}
+      <Final g={g} q={q} />
+    </AbsoluteFill>
+  );
+};
+export const ADv002Ed07Curto: React.FC = () => <Curto g={VERTICAL} />;
+export const ADv002Ed07CurtoQuadrado: React.FC = () => <Curto g={QUADRADO} />;
