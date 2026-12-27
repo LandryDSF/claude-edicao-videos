@@ -286,7 +286,7 @@ export const DegrausLote: React.FC<{f: Faixa; t0: number; t1: number; tempos: nu
 };
 
 // ---------- Painéis de tema (tela dividida) ----------
-const Painel: React.FC<{x: number; y: number; w: number; h: number; t0: number; children: React.ReactNode}> = ({x, y, w, h, t0, children}) => {
+export const Painel: React.FC<{x: number; y: number; w: number; h: number; t0: number; children: React.ReactNode}> = ({x, y, w, h, t0, children}) => {
   const p = interpolate(useT(), [t0, t0 + 0.18], [0, 1], {...clamp, easing: suave});
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: w * 0.022, background: '#1F1E1C', overflow: 'hidden', opacity: p, boxShadow: '0 0 0 3px rgba(217,119,87,.75), 0 24px 70px rgba(0,0,0,.55)'}}>
@@ -294,7 +294,7 @@ const Painel: React.FC<{x: number; y: number; w: number; h: number; t0: number; 
     </div>
   );
 };
-type Caixa = {x: number; y: number; w: number; h: number; t0: number};
+export type Caixa = {x: number; y: number; w: number; h: number; t0: number};
 
 // Query tuning: no plano de execução, o Index Scan vira Index Seek e o fluxo pesado afina
 export const PlanoExecucao: React.FC<Caixa & {tVira: number}> = ({tVira, ...c}) => {

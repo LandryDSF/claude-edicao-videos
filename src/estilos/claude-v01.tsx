@@ -210,11 +210,11 @@ export const SetaBaixo: React.FC<{t0: number; x: number; y0: number; y1: number;
 
 // ---------- Legenda ----------
 const PROPRIOS = /^(Claude|SQL|DBA|AI|Server|Expert)$/i;
-const minuscula = (w: string) => {
+const minuscula = (w: string, proprios: RegExp) => {
   const limpa = w.replace(/[.,!]$/, '');
-  return PROPRIOS.test(limpa) ? limpa : limpa.toLowerCase();
+  return proprios.test(limpa.replace('?', '')) ? limpa : limpa.toLowerCase();
 };
-export const LegendaClaude: React.FC<{blocos: BlocoLegenda[]; top: number; tamanho: number; largura: number; oculta?: [number, number][]}> = ({blocos, top, tamanho, largura, oculta = []}) => {
+export const LegendaClaude: React.FC<{blocos: BlocoLegenda[]; top: number; tamanho: number; largura: number; oculta?: [number, number][]; proprios?: RegExp}> = ({blocos, top, tamanho, largura, oculta = [], proprios = PROPRIOS}) => {
   const t = useT();
   if (oculta.some(([a, b]) => t >= a && t < b)) return null;
   const bloco = blocos.find((b) => t >= b.s && t < b.e);
@@ -223,7 +223,7 @@ export const LegendaClaude: React.FC<{blocos: BlocoLegenda[]; top: number; taman
     <div style={{position: 'absolute', left: 60, width: largura - 120, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: `4px ${tamanho * 0.28}px`, fontFamily: FONTE, fontWeight: 800, fontSize: tamanho, lineHeight: 1.2, letterSpacing: '-.02em'}}>
       {bloco.palavras.map((w) => (
         <span key={w.s} style={{color: t >= w.s ? CLAUDE.creme : CLAUDE.apagado, textShadow: '0 3px 12px rgba(0,0,0,.9), 0 1px 3px rgba(0,0,0,.9)', whiteSpace: 'nowrap'}}>
-          {minuscula(w.w)}
+          {minuscula(w.w, proprios)}
         </span>
       ))}
     </div>

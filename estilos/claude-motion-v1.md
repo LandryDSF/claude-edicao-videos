@@ -38,6 +38,12 @@ Versão **híbrida com motion** do [Claude V01](claude-v01.md): o apresentador c
 | `Deadlock` | análise de deadlock | Duas sessões presas em círculo; uma é liberada |
 | `TarefasAutomaticas` | automação de tarefas | Lista que se marca sozinha |
 | `CincoArcos` | camadas de segurança | Contornos acendem sobre a imagem `camadas-seguranca` (prop `sobre` de `TelaImagem`) |
+| `Conexao` (`src/videos/adv001ced07/`) | conectar A em B | A linha sai da primeira etiqueta e encaixa na segunda |
+| `ConexaoTravada` (`src/videos/adv002ed07/pecas.tsx`, como as quatro abaixo) | "antes de conectar" | A linha para num cadeado |
+| `AgendaDias` | programa por dia | Dois cartões; o tema entra quando é dito e o dia concluído ganha check |
+| `PodeNaoPode` | permissões, controle | Lista em que cada item recebe check ou X |
+| `PareceCorreta` | erro da IA, revisão técnica | Consulta com check que vira X e o motivo embaixo |
+| `PlacaNome` | apresentação pessoal | Nome e cargo na faixa de apoio |
 
 ### Medidas que funcionaram
 

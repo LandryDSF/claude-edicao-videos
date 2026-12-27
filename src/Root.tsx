@@ -74,6 +74,7 @@ import * as ADV001CED07 from './videos/adv001ced07/ADv001cEd07';
 
 const FPS = 30;
 const SEIS_SEGUNDOS = 6 * FPS;
+import {ADv002Ed07, ADv002Ed07Quadrado, Destaque, DURACAO as DURACAO_ADV002ED07, duracaoDestaque} from './videos/adv002ed07/ADv002Ed07';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -196,6 +197,13 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="010-ADv001cEd07">
       <Composition id="ADv001cEd07" component={ADv001cEd07} width={1080} height={1920} fps={ADV001CED07.FPS} durationInFrames={ADV001CED07.DURACAO} />
       <Composition id="ADv001cEd07Quadrado" component={ADv001cEd07Quadrado} width={1080} height={1080} fps={ADV001CED07.FPS} durationInFrames={ADV001CED07.DURACAO} />
+    </Folder>
+    <Folder name="011-ADv002Ed07">
+      {([1, 2, 3, 4, 5] as const).map((n) => (
+        <Composition key={n} id={`Ed07Destaque${n}`} component={Destaque} defaultProps={{n}} width={1080} height={1920} fps={60} durationInFrames={duracaoDestaque(n)} />
+      ))}
+      <Composition id="ADv002Ed07" component={ADv002Ed07} width={1080} height={1920} fps={60} durationInFrames={DURACAO_ADV002ED07} />
+      <Composition id="ADv002Ed07Quadrado" component={ADv002Ed07Quadrado} width={1080} height={1080} fps={60} durationInFrames={DURACAO_ADV002ED07} />
     </Folder>
   </>
 );
