@@ -69,6 +69,8 @@ import * as ENV005 from './videos/env005/ENv005';
 import {ENv006, ENv006Quadrado} from './videos/env006/ENv006';
 import * as ENV006 from './videos/env006/ENv006';
 import * as LIVE147 from './videos/live147/Live147';
+import {ADv001cEd07, ADv001cEd07Quadrado} from './videos/adv001ced07/ADv001cEd07';
+import * as ADV001CED07 from './videos/adv001ced07/ADv001cEd07';
 
 const FPS = 30;
 const SEIS_SEGUNDOS = 6 * FPS;
@@ -190,6 +192,10 @@ export const RemotionRoot: React.FC = () => (
     <Folder name="010-ADv001bEd07">
       <Composition id="ADv001bEd07" component={ADv001bEd07} width={1080} height={1920} fps={ADV001BED07.FPS} durationInFrames={ADV001BED07.DURACAO} />
       <Composition id="ADv001bEd07Quadrado" component={ADv001bEd07Quadrado} width={1080} height={1080} fps={ADV001BED07.FPS} durationInFrames={ADV001BED07.DURACAO} />
+    </Folder>
+    <Folder name="010-ADv001cEd07">
+      <Composition id="ADv001cEd07" component={ADv001cEd07} width={1080} height={1920} fps={ADV001CED07.FPS} durationInFrames={ADV001CED07.DURACAO} />
+      <Composition id="ADv001cEd07Quadrado" component={ADv001cEd07Quadrado} width={1080} height={1080} fps={ADV001CED07.FPS} durationInFrames={ADV001CED07.DURACAO} />
     </Folder>
   </>
 );
