@@ -16,6 +16,7 @@ O `prints/` e o `telas/` de cada projeto ficam só para o que é exclusivo daque
 | **Volume de Dados** | `telas/volume-de-dados.mp4` | Números subindo na tela, 22 s, vertical | Dados, monitoramento |
 | **final Ed7** | `finais/final-ed7-vertical.mp4` | Final padrão do Workshop 7ª Edição, 10 s, com áudio | Fim dos vídeos de venda da 7ª edição, inteiro e sem edição |
 | **print backup** | `prints/claude-backup-erro-112.png` | Claude explica o erro 112 e dá o comando de backup | Diagnóstico com IA |
+| **print índice** | `prints/claude-indice-clusterizado.png` | Claude explica o que é um índice clusterizado e dá o script (957×808) | Tirar dúvidas, gerar scripts com IA |
 | **print diagnóstico** | `prints/claude-code-diagnostico.png` | Claude Code aponta 3 problemas do servidor de laboratório, com a correção de cada um (957×992) | Diagnóstico direto no SQL Server; recortes prontos em `RECORTES_DIAG`, no 010.ADv001cEd07 |
 | **chat da live 1** | `prints/live2-chat-1.png` | Comentários do público na Live 2 | Prova social |
 | **chat da live 2** | `prints/live2-chat-2.png` | Comentários do público na Live 2 | Prova social |
