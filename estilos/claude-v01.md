@@ -4,7 +4,7 @@ Criativo de **venda de ingressos** (workshop / lançamento pago) para Reels, Sto
 
 - **Nasceu de:** Lima Black + página "Workshop Claude para DBAs · 7ª edição" (cores e fontes lidas do CSS da página, em 2026-12-26).
 - **Status:** ficha criada em 2026-12-26; cenas do primeiro vídeo, **009.ADv004bEd07**, aprovadas no mesmo dia.
-- **Código-modelo:** peças em [src/estilos/claude-v01.tsx](../src/estilos/claude-v01.tsx); uso completo, vertical e quadrado, em [src/videos/adv004b/ADv004b.tsx](../src/videos/adv004b/ADv004b.tsx).
+- **Código-modelo:** peças em [src/estilos/claude-v01.tsx](../src/estilos/claude-v01.tsx); uso completo, vertical e quadrado, em [src/videos/adv004b/ADv004b.tsx](../src/videos/adv004b/ADv004b.tsx). Variação com outra abertura (009.ADv004aEd07): [src/videos/adv004a/ADv004a.tsx](../src/videos/adv004a/ADv004a.tsx).
 - **Entregas:** vertical 9:16 e quadrado 1:1.
 
 ## Identidade visual
