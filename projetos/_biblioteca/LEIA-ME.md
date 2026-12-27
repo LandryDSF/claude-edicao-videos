@@ -21,6 +21,8 @@ O `prints/` e o `telas/` de cada projeto ficam só para o que é exclusivo daque
 | **imagem nuvem** | `imagens/nuvem-data-center.png` | Data center com névoa coral (gerada no Canva) | Banco na nuvem |
 | **sala vazia** | `imagens/sala-ti-vazia.png` | Sala de TI abandonada (gerada no Canva) | Fim de uma era |
 | **sala renovada** | `imagens/sala-ti-renovada.png` | A mesma sala, renovada (gerada no Canva) | Evolução; usar junto com a sala vazia |
+| **mesa de madrugada** | `imagens/mesa-madrugada.png` | Mesa de TI vazia à noite, monitores acesos (gerada no Canva) | Horas de trabalho, cansaço |
+| **camadas de segurança** | `imagens/camadas-seguranca.png` | Banco de dados sob cinco arcos de vidro (gerada no Canva); contornos animados em `CincoArcos` | Segurança em camadas |
 
 Efeitos sonoros continuam em `projetos/_audio/efeitos/`.
 

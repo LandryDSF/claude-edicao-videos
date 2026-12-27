@@ -4,7 +4,7 @@ Versão **híbrida com motion** do [Claude V01](claude-v01.md): o apresentador c
 
 - **Nasceu de:** 009.ADv004cEd07, versão motion, aprovada pelo usuário em 2026-12-27 depois de assistir ao vídeo pronto.
 - **Quando usar:** vídeo principal da campanha ou teste contra a versão simples. Para volume (várias aberturas do mesmo anúncio), usar o Claude V01.
-- **Código:** peças em [src/estilos/claude-motion-v1.tsx](../src/estilos/claude-motion-v1.tsx); uso completo, vertical e quadrado, em [src/videos/adv004cmotion/ADv004cMotion.tsx](../src/videos/adv004cmotion/ADv004cMotion.tsx).
+- **Código:** peças em [src/estilos/claude-motion-v1.tsx](../src/estilos/claude-motion-v1.tsx); uso completo, vertical e quadrado, em [ADv004cMotion.tsx](../src/videos/adv004cmotion/ADv004cMotion.tsx) e [ADv001aEd07.tsx](../src/videos/adv001aed07/ADv001aEd07.tsx) (este traz as peças novas).
 - **Entregas:** vertical 9:16 e quadrado 1:1, com `-motion-` no nome quando houver também a versão simples.
 
 ## Regras
@@ -30,6 +30,14 @@ Versão **híbrida com motion** do [Claude V01](claude-v01.md): o apresentador c
 | `DiagnosticoExecucao` | "de A até B" | Duas etiquetas ligadas por uma seta que se desenha |
 | `Escudo` | segurança, proteção | Contorno se fecha e o check aparece |
 | `TelaImagem` | metáfora, virada | Imagem gerada em tela cheia, com luz que apaga ou acende na palavra |
+| `Relogio` | "em minutos" | O arco fecha e vira check |
+| `Etiquetas` | "ao vivo e online", lista de públicos | Uma etiqueta por palavra dita |
+| `DegrausLote` | lotes, preço que sobe | Três degraus, sem valores |
+| `TituloTema` + `Segmentos` | lista de temas do curso | Tela dividida: título numerado e barra de progresso |
+| `PlanoExecucao` | tuning de consulta | Plano com Scan que vira Seek |
+| `Deadlock` | análise de deadlock | Duas sessões presas em círculo; uma é liberada |
+| `TarefasAutomaticas` | automação de tarefas | Lista que se marca sozinha |
+| `CincoArcos` | camadas de segurança | Contornos acendem sobre a imagem `camadas-seguranca` (prop `sobre` de `TelaImagem`) |
 
 ### Medidas que funcionaram
 
@@ -42,7 +50,7 @@ Versão **híbrida com motion** do [Claude V01](claude-v01.md): o apresentador c
 | Título sobre imagem | até 180 px para 8 letras ("NA NUVEM"), 205 px para "EVOLUIU." | os mesmos, com escala 0,8 |
 
 - Em `TelaImagem` com fundo claro ou quente, usar `veu={0.86}`: o coral perde contraste sobre parede alaranjada.
-- No quadrado, etiqueta que cruza o caminho da câmera some e reaparece no lugar novo.
+- Nos dois formatos, etiqueta que cruza o caminho da câmera some e reaparece no lugar novo.
 
 ## Preparo, nesta ordem
 
@@ -55,6 +63,8 @@ Versão **híbrida com motion** do [Claude V01](claude-v01.md): o apresentador c
 ### Print do Claude
 
 Janela com cerca de 1000 px de largura e **letra grande**; resposta curta (até 5 linhas: diagnóstico em uma frase, depois um comando T-SQL). Mostrar só trechos: na largura do celular, cerca de 45 caracteres por linha.
+
+**Claude Code com tabela:** janela o mais estreita possível, para as colunas ficarem próximas (aprovado no 010.ADv001aEd07: print de 957 px, tabela recortada em 660 px). Três trechos: pedido, "Executou … comandos" com marca-texto e tabela; cinco linhas no vertical, três no quadrado.
 
 ## Imagens geradas
 

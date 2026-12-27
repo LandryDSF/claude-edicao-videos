@@ -46,6 +46,7 @@ Depois de assistir o vídeo, **proponha você mesmo** duas ou três direções (
 - **Simples.** Sem jargão. Se usar um termo técnico, explique em meia frase.
 - **Uma decisão por vez.** Não despeje dez perguntas; pergunte o essencial e assuma padrões sensatos para o resto, dizendo quais assumiu.
 - **Prints.** Se a fala cita sites, notícias, ferramentas ou dados e não há print correspondente em `prints/`, diga exatamente quais prints fariam falta e por quê.
+- **Prints do Claude Code no SQL Server.** A pessoa tem um projeto do Claude Code conectado a um SQL Server de laboratório e tira os prints que você pedir. Quando a cena mostrar ações no SQL Server (consulta, diagnóstico, backup, tuning), peça o print já no plano, sem tratá-lo como opcional: nome do arquivo e pasta, o texto exato para digitar, o que precisa aparecer e a janela estreita com letra grande (menu lateral fechado, resposta curta, tabela de até 5 linhas). Sem senha, e-mail ou dado de cliente. Confirme que chegou antes do render final.
 - **Pontos de aprovação obrigatórios:** o `plano.md` antes de programar ou gerar qualquer coisa; os stills de revisão antes do render final; no Nível 2, o custo em créditos antes de gerar.
 - **O pedido da pessoa manda.** A direção editorial é repertório, não regra; quando ela pedir outra coisa, siga e registre no plano.
 - **Honestidade.** Se algo não ficou bom ou não é possível na ferramenta, diga e proponha alternativa.

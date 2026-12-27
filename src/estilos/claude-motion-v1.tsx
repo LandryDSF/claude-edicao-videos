@@ -201,7 +201,7 @@ export const PrintClaude: React.FC<{src: string; larguraPrint: number; recortes:
 };
 
 // Imagem gerada em tela cheia, com luz que apaga ou acende em um instante da fala
-export const TelaImagem: React.FC<{src: string; de: number; ate: number; luz?: {t: number; de: number; ate: number}; veu?: number; escala: number; y: number; linhas: {t: number; texto: string; tamanho: number; mono?: boolean; destaque?: boolean}[]}> = ({src, de, ate, luz, veu = 0.72, escala, y, linhas}) => {
+export const TelaImagem: React.FC<{src: string; de: number; ate: number; luz?: {t: number; de: number; ate: number}; veu?: number; escala: number; y: number; dy?: number; sobre?: React.ReactNode; linhas: {t: number; texto: string; tamanho: number; mono?: boolean; destaque?: boolean}[]}> = ({src, de, ate, luz, veu = 0.72, escala, y, dy = 0, sobre, linhas}) => {
   const t = useT();
   const {width, height} = useVideoConfig();
   const z = interpolate(t, [de, ate], [1.03, 1.12], clamp);
@@ -209,7 +209,11 @@ export const TelaImagem: React.FC<{src: string; de: number; ate: number; luz?: {
   let topo = y;
   return (
     <AbsoluteFill style={{background: CLAUDE.tinta, overflow: 'hidden'}}>
-      <Img src={src} style={{width, height, objectFit: 'cover', transform: `scale(${z})`, filter: `brightness(${brilho})`}} />
+      {/* dy desce a imagem dentro do quadro (no quadrado, abre espaço para o título); sobre = desenho em coordenadas 1080×1920 da imagem */}
+      <div style={{position: 'absolute', left: 0, top: (height - (width * 16) / 9) / 2 + dy, width, height: (width * 16) / 9, transform: `scale(${z})`}}>
+        <Img src={src} style={{width: '100%', height: '100%', objectFit: 'cover', filter: `brightness(${brilho})`}} />
+        {sobre}
+      </div>
       <AbsoluteFill style={{background: `linear-gradient(rgba(20,20,19,${veu}), rgba(20,20,19,${veu * 0.95}) 32%, rgba(20,20,19,.3) 58%, rgba(20,20,19,.15))`}} />
       {linhas.map((l) => {
         const y0 = topo;
@@ -217,5 +221,209 @@ export const TelaImagem: React.FC<{src: string; de: number; ate: number; luz?: {
         return <TextoClaude key={l.texto} t0={l.t} y={y0} tamanho={l.tamanho * escala} mono={l.mono} cor={l.destaque ? CLAUDE.coral : CLAUDE.creme}>{l.texto}</TextoClaude>;
       })}
     </AbsoluteFill>
+  );
+};
+
+// "em minutos": o ponteiro dá uma volta rápida e o relógio fecha com um check
+export const Relogio: React.FC<{f: Faixa; t0: number; t1: number; tCheck: number}> = ({f, t0, t1, tCheck}) => {
+  const t = useT();
+  const m = useMola(t0, t1);
+  if (!m.ativo) return null;
+  const p = interpolate(t, [t0 + 0.1, tCheck], [0, 1], {...clamp, easing: suave});
+  const check = interpolate(t, [tCheck, tCheck + 0.25], [0, 1], {...clamp, easing: suave});
+  const ponteiro = 1 - check;
+  return (
+    <svg viewBox="0 0 220 220" style={{position: 'absolute', left: f.x - 120 * f.s, top: f.y - 40 * f.s, width: 240 * f.s, height: 240 * f.s, overflow: 'visible', opacity: m.op, transform: `scale(${0.7 + 0.3 * m.s})`, filter: 'drop-shadow(0 10px 24px rgba(0,0,0,.55))'}} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx={110} cy={110} r={100} fill="rgba(20,20,19,.9)" stroke="rgba(250,249,245,.25)" strokeWidth={13} />
+      <circle cx={110} cy={110} r={100} stroke={CLAUDE.coral} strokeWidth={13} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} transform="rotate(-90 110 110)" />
+      {[0, 90, 180, 270].map((a) => <path key={a} d="M110,30 V42" stroke={CLAUDE.creme} strokeWidth={8} opacity={ponteiro} transform={`rotate(${a} 110 110)`} />)}
+      <path d="M110,110 V48" stroke={CLAUDE.creme} strokeWidth={11} opacity={ponteiro} transform={`rotate(${360 * p} 110 110)`} />
+      <circle cx={110} cy={110} r={9} fill={CLAUDE.creme} opacity={ponteiro} />
+      {check > 0 && <path d="M66,114 L98,146 L156,82" stroke={CLAUDE.creme} strokeWidth={18} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - check} />}
+    </svg>
+  );
+};
+
+// Etiquetas que se somam, cada uma na sua palavra ("DBA, desenvolvedor ou dados"; "ao vivo, online")
+export const Etiquetas: React.FC<{f: Faixa; t1: number; tamanho?: number; itens: {t: number; texto: string; aoVivo?: boolean}[]}> = ({f, t1, tamanho = 50, itens}) => {
+  const t = useT();
+  return (
+    <NaFaixa f={f} t0={itens[0].t} t1={t1} fundo={false}>
+      <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20}}>
+        {itens.map((it) => {
+          const p = interpolate(t, [it.t, it.t + 0.18], [0, 1], {...clamp, easing: suave});
+          return (
+            <div key={it.texto} style={{display: 'flex', alignItems: 'center', gap: tamanho * 0.35, background: it.aoVivo ? CLAUDE.tinta : CLAUDE.creme, color: it.aoVivo ? CLAUDE.creme : CLAUDE.tinta, fontFamily: FONTE, fontWeight: 900, fontSize: tamanho, lineHeight: 1, letterSpacing: '-.035em', padding: `${tamanho * 0.42}px ${tamanho * 0.5}px`, borderRadius: 18, whiteSpace: 'nowrap', boxShadow: '0 12px 28px rgba(0,0,0,.45)', opacity: p, transform: `translateY(${(1 - p) * 26}px)`}}>
+              {it.aoVivo && <span style={{width: tamanho * 0.5, height: tamanho * 0.5, borderRadius: '50%', background: CLAUDE.coral, boxShadow: `0 0 0 ${tamanho * 0.16 * (0.5 + 0.5 * Math.sin((t - it.t) * Math.PI * 2.4))}px rgba(217,119,87,.4)`}} />}
+              {it.texto}
+            </div>
+          );
+        })}
+      </div>
+    </NaFaixa>
+  );
+};
+
+// "a cada virada de lote o valor aumenta": degraus que sobem, sem preço
+export const DegrausLote: React.FC<{f: Faixa; t0: number; t1: number; tempos: number[]}> = ({f, t0, t1, tempos}) => {
+  const t = useT();
+  return (
+    <NaFaixa f={f} t0={t0} t1={t1}>
+      <div style={{position: 'absolute', left: 40, right: 40, top: 16, bottom: 16, display: 'flex', alignItems: 'flex-end', gap: 14}}>
+        {tempos.map((ti, i) => {
+          const p = interpolate(t, [ti, ti + 0.3], [0, 1], {...clamp, easing: suave});
+          const alvo = 58 + (60 / Math.max(1, tempos.length - 1)) * i;
+          return (
+            <div key={i} style={{flex: 1, height: alvo, position: 'relative', borderRadius: 12, background: 'rgba(250,249,245,.12)', overflow: 'hidden'}}>
+              <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: `${100 * p}%`, background: i === tempos.length - 1 ? CLAUDE.coral : CLAUDE.terracota}} />
+              <div style={{position: 'absolute', left: 0, right: 0, bottom: 9, textAlign: 'center', fontFamily: MONO, fontWeight: 700, fontSize: 42, lineHeight: 1, color: CLAUDE.creme, opacity: p}}>lote {i + 1}</div>
+            </div>
+          );
+        })}
+      </div>
+    </NaFaixa>
+  );
+};
+
+// ---------- Painéis de tema (tela dividida) ----------
+const Painel: React.FC<{x: number; y: number; w: number; h: number; t0: number; children: React.ReactNode}> = ({x, y, w, h, t0, children}) => {
+  const p = interpolate(useT(), [t0, t0 + 0.18], [0, 1], {...clamp, easing: suave});
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: w * 0.022, background: '#1F1E1C', overflow: 'hidden', opacity: p, boxShadow: '0 0 0 3px rgba(217,119,87,.75), 0 24px 70px rgba(0,0,0,.55)'}}>
+      <svg viewBox="0 0 1000 860" preserveAspectRatio="xMidYMid meet" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} fontFamily={FONTE} fontWeight={800} textAnchor="middle">{children}</svg>
+    </div>
+  );
+};
+type Caixa = {x: number; y: number; w: number; h: number; t0: number};
+
+// Query tuning: no plano de execução, o Index Scan vira Index Seek e o fluxo pesado afina
+export const PlanoExecucao: React.FC<Caixa & {tVira: number}> = ({tVira, ...c}) => {
+  const t = useT();
+  const p = interpolate(t, [tVira, tVira + 0.4], [0, 1], {...clamp, easing: suave});
+  const no = (x: number, y: number, texto: string, cor: string = CLAUDE.creme, tinta: string = CLAUDE.tinta) => (
+    <g>
+      <rect x={x} y={y} width={280} height={150} rx={22} fill={cor} />
+      <text x={x + 140} y={y + 91} fontSize={46} fill={tinta} letterSpacing={-1.5}>{texto}</text>
+    </g>
+  );
+  const seta = (d: string, larg: number, cor: string) => <path d={d} stroke={cor} strokeWidth={larg} fill="none" strokeLinejoin="round" />;
+  const corrente = -((t - c.t0) * 90) % 40;
+  const cinza = 'rgba(250,249,245,.5)';
+  return (
+    <Painel {...c}>
+      {seta('M700,225 H640 Q600,225 600,270 V430', 58 - 48 * p, p > 0.5 ? cinza : CLAUDE.coral)}
+      {seta('M700,635 H640 Q600,635 600,590 V430', 10, cinza)}
+      {seta('M370,430 H310', 40 - 30 * p, p > 0.5 ? cinza : CLAUDE.coral)}
+      <path d="M700,225 H640 Q600,225 600,270 V350" stroke={CLAUDE.tinta} strokeWidth={5} strokeDasharray="14 26" strokeDashoffset={corrente} fill="none" opacity={0.6} />
+      {no(30, 355, 'SELECT')}
+      {no(360, 355, 'JOIN')}
+      {no(690, 150, p < 0.5 ? 'Index Scan' : 'Index Seek', CLAUDE.coral)}
+      {no(690, 560, 'Index Seek')}
+    </Painel>
+  );
+};
+
+// Deadlock: duas sessões e duas tabelas fecham o ciclo; uma sessão é encerrada e a outra segue
+export const Deadlock: React.FC<Caixa & {tCiclo: number; tSolta: number}> = ({tCiclo, tSolta, ...c}) => {
+  const t = useT();
+  const solta = interpolate(t, [tSolta, tSolta + 0.25], [0, 1], {...clamp, easing: suave});
+  const arcos = ['M250,330 Q270,190 385,165', 'M615,165 Q730,190 750,330', 'M750,530 Q730,670 615,695', 'M385,695 Q270,670 250,530'];
+  const pontas = [[385, 165, -12], [750, 330, 82], [615, 695, 168], [250, 530, -98]] as const;
+  const passo = (tCiclo - c.t0) / 4;
+  return (
+    <Painel {...c}>
+      {arcos.map((d, i) => {
+        const p = interpolate(t, [c.t0 + 0.05 + i * passo, c.t0 + 0.05 + (i + 0.9) * passo], [0, 1], {...clamp, easing: suave});
+        const [x, y, a] = pontas[i];
+        const op = i === 1 || i === 2 ? 1 - 0.85 * solta : 1;
+        return (
+          <g key={d} fill="none" stroke={CLAUDE.coral} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" opacity={op}>
+            {p > 0 && <path d={d} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />}
+            {p > 0.95 && <polyline points="-32,-26 0,0 -32,26" transform={`translate(${x} ${y}) rotate(${a})`} />}
+          </g>
+        );
+      })}
+      {([['Tabela A', 500, 165], ['Tabela B', 500, 695]] as const).map(([n, x, y]) => (
+        <g key={n}>
+          <rect x={x - 115} y={y - 60} width={230} height={120} rx={20} fill="none" stroke={CLAUDE.creme} strokeWidth={6} />
+          <text x={x} y={y + 16} fontSize={46} fill={CLAUDE.creme} letterSpacing={-1}>{n}</text>
+        </g>
+      ))}
+      <g>
+        <rect x={90} y={350} width={320} height={160} rx={80} fill={CLAUDE.creme} />
+        <text x={250} y={448} fontSize={52} fill={CLAUDE.tinta} letterSpacing={-1.5}>Sessão 1</text>
+      </g>
+      <g opacity={1 - 0.55 * solta}>
+        <rect x={590} y={350} width={320} height={160} rx={80} fill={CLAUDE.creme} />
+        <text x={750} y={448} fontSize={52} fill={CLAUDE.tinta} letterSpacing={-1.5}>Sessão 2</text>
+      </g>
+      {solta > 0 && (
+        <g fill="none" stroke={CLAUDE.coral} strokeWidth={22} strokeLinecap="round">
+          <path d={`M690,370 L${690 + 120 * solta},${370 + 120 * solta}`} />
+          <path d={`M810,370 L${810 - 120 * solta},${370 + 120 * solta}`} />
+        </g>
+      )}
+    </Painel>
+  );
+};
+
+// Automação: as tarefas se ligam sozinhas, uma a uma
+export const TarefasAutomaticas: React.FC<Caixa & {itens: {t: number; texto: string}[]}> = ({itens, ...c}) => {
+  const t = useT();
+  return (
+    <Painel {...c}>
+      {itens.map((it, i) => {
+        const y = 60 + i * 195;
+        const p = interpolate(t, [it.t, it.t + 0.22], [0, 1], {...clamp, easing: suave});
+        return (
+          <g key={it.texto}>
+            <rect x={60} y={y} width={880} height={155} rx={26} fill={`rgba(250,249,245,${0.07 + 0.07 * p})`} />
+            <text x={110} y={y + 97} fontSize={58} textAnchor="start" fill={CLAUDE.creme} letterSpacing={-1.5} opacity={0.55 + 0.45 * p}>{it.texto}</text>
+            <rect x={740} y={y + 36} width={156} height={83} rx={42} fill={p > 0.5 ? CLAUDE.coral : 'rgba(250,249,245,.25)'} />
+            <circle cx={782 + 72 * p} cy={y + 77.5} r={33} fill={CLAUDE.creme} />
+          </g>
+        );
+      })}
+    </Painel>
+  );
+};
+
+// Cabeçalho do tema ("02 / QUERY TUNING") e barra de progresso em segmentos
+export const TituloTema: React.FC<{t0: number; t1: number; n: string; x: number; y: number; w: number; tamanho: number; children: string}> = ({t0, t1, n, x, y, w, tamanho, children}) => {
+  const m = useMola(t0, t1, 1 / 60);
+  if (!m.ativo) return null;
+  return (
+    <div style={{position: 'absolute', left: x, width: w, top: y, display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: tamanho * 0.3, whiteSpace: 'nowrap', opacity: m.op, transform: `translateY(${(1 - m.s) * 18}px)`}}>
+      <span style={{fontFamily: MONO, fontWeight: 700, fontSize: tamanho * 0.72, color: CLAUDE.coral}}>{n} /</span>
+      <span style={{fontFamily: FONTE, fontWeight: 900, fontSize: tamanho, lineHeight: 1, letterSpacing: '-.04em', color: CLAUDE.creme}}>{children}</span>
+    </div>
+  );
+};
+export const Segmentos: React.FC<{x: number; y: number; w: number; tempos: number[]}> = ({x, y, w, tempos}) => {
+  const t = useT();
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, display: 'flex', gap: 14}}>
+      {tempos.map((ti) => (
+        <div key={ti} style={{flex: 1, height: 14, borderRadius: 7, background: 'rgba(250,249,245,.2)', overflow: 'hidden'}}>
+          <div style={{width: `${100 * interpolate(t, [ti, ti + 0.25], [0, 1], {...clamp, easing: suave})}%`, height: '100%', background: CLAUDE.coral}} />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+// "cinco camadas": contornos em arco que se fecham em sequência sobre a imagem camadas-seguranca.png (coordenadas 1080×1920)
+const ARCOS = [[346, 737, 955], [282, 801, 865], [208, 872, 755], [170, 912, 690], [128, 953, 632]] as const;
+export const CincoArcos: React.FC<{tempos: number[]}> = ({tempos}) => {
+  const t = useT();
+  return (
+    <svg viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}} fill="none" strokeLinecap="round">
+      {ARCOS.map(([x0, x1, y], i) => {
+        const p = interpolate(t, [tempos[i], tempos[i] + 0.3], [0, 1], {...clamp, easing: suave});
+        const r = (x1 - x0) / 2;
+        const op = interpolate(t, [tempos[i] + 0.3, tempos[i] + 0.8], [1, 0.75], clamp);
+        return p > 0 && <path key={y} d={`M${x0},1470 V${y + r} A${r},${r} 0 0 1 ${x1},${y + r} V1470`} stroke={i === 4 ? CLAUDE.creme : CLAUDE.coralClaro} strokeWidth={9} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} opacity={op} style={{filter: 'drop-shadow(0 0 12px rgba(229,148,114,.9))'}} />;
+      })}
+    </svg>
   );
 };
